@@ -32,6 +32,7 @@ import { readOmpMcpServers } from '../../omp/omp-mcp-servers'
 import { OMP_SESSION_HISTORY } from '../../omp/omp-session-history'
 import { OMP_TRANSCRIPT_IMPORT } from '../../omp/omp-transcript-import'
 import { ANTIGRAVITY_LAUNCH_SPEC } from '../../antigravity/antigravity-acp-launch-spec'
+import { createAntigravityWrapperLaunchSpec } from '../../antigravity/antigravity-wrapper-launch-spec'
 import { COPILOT_LAUNCH_SPEC } from '../../copilot/copilot-acp-launch-spec'
 import { KIMI_LAUNCH_SPEC } from '../../kimi/kimi-acp-launch-spec'
 import { CURSOR_LAUNCH_SPEC } from '../../cursor/cursor-acp-launch-spec'
@@ -176,12 +177,21 @@ const OMP_LAUNCH_SPEC: AcpLaunchSpec = {
   sessionHistory: OMP_SESSION_HISTORY
 }
 
+const AGY_WRAPPER_LAUNCH_SPECS: readonly AcpLaunchSpec[] = (
+  [
+    ['agy-2', 'johnny'],
+    ['agy-3', 'guozyi'],
+    ['agy-paid-4', 'paid-4']
+  ] as const
+).map(([agent, profile]) => createAntigravityWrapperLaunchSpec(agent, agent, profile))
+
 export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   GROK_LAUNCH_SPEC,
   OPENCODE_LAUNCH_SPEC,
   OPENCODE2_LAUNCH_SPEC,
   OMP_LAUNCH_SPEC,
   ANTIGRAVITY_LAUNCH_SPEC,
+  ...AGY_WRAPPER_LAUNCH_SPECS,
   COPILOT_LAUNCH_SPEC,
   KIMI_LAUNCH_SPEC,
   CURSOR_LAUNCH_SPEC,

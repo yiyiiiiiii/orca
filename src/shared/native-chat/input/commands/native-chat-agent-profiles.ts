@@ -40,6 +40,14 @@ const OPENCODE_PROFILE: NativeChatAgentProfile = {
   expandsSlashCommandsFromText: true
 }
 
+// agy reports its skills as commands; installed skills stay listed as skills beside them.
+const ANTIGRAVITY_PROFILE: NativeChatAgentProfile = {
+  skillPrefix: '/',
+  skillSourceOwner: 'antigravity',
+  readsSkillFoldersOf: ['gemini'],
+  keepsScannedSkills: true
+}
+
 // Every chat agent is listed so a new one cannot miss its skills; null means no folder scan runs,
 // because the agent reports its own skills at rest or cannot invoke them from the chat.
 const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile | null> &
@@ -70,14 +78,10 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     readsSkillFoldersOf: ['claude', 'codex', 'grok']
   },
   opencode2: OPENCODE_PROFILE,
-  // agy reports its skills as commands; installed skills stay listed as skills beside them.
-  // agy also reads Gemini CLI's `~/.gemini/skills` (its chat homes link it).
-  antigravity: {
-    skillPrefix: '/',
-    skillSourceOwner: 'antigravity',
-    readsSkillFoldersOf: ['gemini'],
-    keepsScannedSkills: true
-  },
+  antigravity: ANTIGRAVITY_PROFILE,
+  'agy-2': ANTIGRAVITY_PROFILE,
+  'agy-3': ANTIGRAVITY_PROFILE,
+  'agy-paid-4': ANTIGRAVITY_PROFILE,
   grok: {
     skillPrefix: '/',
     skillSourceOwner: 'grok',

@@ -20,7 +20,9 @@ const AGY_DIR_OPTIONS = [
 ] as const
 
 /** Session-based model discovery for agy: lists in a disposable folder without touching chat history. */
-export function agySessionModelDiscovery(pinnedHome?: string): AcpSessionModelDiscovery {
+export function agySessionModelDiscovery(
+  pinnedHome?: string | ((env: Readonly<Record<string, string | undefined>>) => string)
+): AcpSessionModelDiscovery {
   return {
     kind: 'session',
     listingNamesConfiguredModel: false,
@@ -35,9 +37,10 @@ export function agySessionModelDiscovery(pinnedHome?: string): AcpSessionModelDi
           : pinnedHome !== undefined
             ? savedChatAuthIsPersonal(options.antigravityChatAuth)
             : !savedChatAuthOverridesAgyHost(options.antigravityChatAuth)
+      const resolvedHome = typeof pinnedHome === 'function' ? pinnedHome(env) : pinnedHome
       const homeArgs = await agyDiscoveryHomeArgs(
         folder,
-        pinnedHome ?? join(antigravityUserHome(env), '.gemini'),
+        resolvedHome ?? join(antigravityUserHome(env), '.gemini'),
         includeUserGatewayConfig === undefined ? undefined : { includeUserGatewayConfig }
       )
       kept.splice(agentArgTerminatorIndex('antigravity', kept), 0, ...homeArgs)

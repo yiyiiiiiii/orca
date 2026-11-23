@@ -106,7 +106,7 @@ function scrubAgyHostEnvironment(
 
 // agy on its own home uses its own Google login by default and a saved API key or Agent Platform
 // method via ACP `authenticate`, which agy persists, so a Google chat clears it before launch.
-const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
+export const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   agent: 'antigravity',
   command: ACP_CHAT_COMMAND_IGNORING_TERMINAL.antigravity.command,
   ignoreAgentCommandSetting: true,

@@ -5,6 +5,7 @@ import {
 } from '../../cli/orca-cli-command-name'
 import type { TuiAgentConfig, TuiAgentConfigSource } from './tui-agent-config-types'
 import { MINIMAX_CODE_SUBCOMMANDS } from '../../agent-status/process/minimax-code-non-interactive-command'
+import { ANTIGRAVITY_SLOT_CONFIGS } from './antigravity-slot-config'
 
 function resolveTuiAgentConfig(source: TuiAgentConfigSource): TuiAgentConfig {
   return {
@@ -172,18 +173,7 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     preflightTrust: 'qoder-cn'
   },
   gemini: { detectCmd: 'gemini', promptInjectionMode: 'flag-prompt-interactive' },
-  antigravity: {
-    detectCmd: 'agy',
-    promptInjectionMode: 'flag-prompt-interactive',
-    // Antigravity trust is exact-path, so every child workspace can show a menu that consumes paste; pre-write trust (agent-trust-presets.ts).
-    preflightTrust: 'antigravity',
-    // The shell's own 2004h armed the quiet window, so a slow agy start got the paste in cooked mode (#18088).
-    draftPasteReadySignal: 'antigravity-composer-prompt',
-    draftPasteReadyTimeoutMs: 20_000,
-    // agy 1.2.x expands collapsed multiline pastes over seconds; byte ingest finishing does not prove submit readiness.
-    submitLineSettleMsPerLine: 45,
-    suppressOscColorQueryReplies: true
-  },
+  ...ANTIGRAVITY_SLOT_CONFIGS,
   aider: { detectCmd: 'aider', promptInjectionMode: 'stdin-after-start' },
   goose: {
     detectCmd: 'goose',

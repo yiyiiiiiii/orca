@@ -15,7 +15,12 @@ export const STARTUP_UPDATE_PROMPT_SUPPRESSION_ENV: Partial<
   'claude-agent-teams': { DISABLE_AUTOUPDATER: '1' },
   opencode: { OPENCODE_DISABLE_AUTOUPDATE: 'true' },
   opencode2: { OPENCODE_DISABLE_AUTOUPDATE: 'true' },
-  antigravity: { AGY_CLI_DISABLE_AUTO_UPDATE: 'true' },
+  ...Object.fromEntries(
+    (['antigravity', 'agy-2', 'agy-3', 'agy-paid-4'] as const).map((a) => [
+      a,
+      { AGY_CLI_DISABLE_AUTO_UPDATE: 'true' }
+    ])
+  ),
   grok: { GROK_DISABLE_AUTOUPDATER: '1' },
   pi: { PI_SKIP_VERSION_CHECK: '1' },
   kimi: { KIMI_CODE_NO_AUTO_UPDATE: '1', KIMI_CLI_NO_AUTO_UPDATE: '1' }

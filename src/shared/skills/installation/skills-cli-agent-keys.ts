@@ -53,5 +53,8 @@ export const SKILLS_CLI_AGENT_KEY_BY_TUI_AGENT = {
   // DSH uses Cordis plugins rather than a skills --agent target.
   dsh: null,
   reasonix: null,
-  jcode: null
+  jcode: null,
+  'agy-2': 'antigravity',
+  'agy-3': 'antigravity',
+  'agy-paid-4': 'antigravity'
 } satisfies Record<TuiAgent, string | null>

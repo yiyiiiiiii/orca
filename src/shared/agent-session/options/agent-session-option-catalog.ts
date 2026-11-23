@@ -26,6 +26,9 @@ import type { SessionOptionValue } from '../../native-chat/input/native-chat-ses
 
 const CATALOGS: AgentSessionOptionCatalogMap = {
   antigravity: ANTIGRAVITY_SESSION_OPTION_CATALOG,
+  'agy-2': ANTIGRAVITY_SESSION_OPTION_CATALOG,
+  'agy-3': ANTIGRAVITY_SESSION_OPTION_CATALOG,
+  'agy-paid-4': ANTIGRAVITY_SESSION_OPTION_CATALOG,
   claude: CLAUDE_SESSION_OPTION_CATALOG,
   codebuddy: CODEBUDDY_SESSION_OPTION_CATALOG,
   codex: CODEX_SESSION_OPTION_CATALOG,

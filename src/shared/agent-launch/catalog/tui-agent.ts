@@ -15,6 +15,9 @@ export type TuiAgent =
   | 'qoder-cn' // Qoder CLI China
   | 'gemini'
   | 'antigravity'
+  | 'agy-2'
+  | 'agy-3'
+  | 'agy-paid-4'
   | 'aider'
   | 'goose'
   | 'amp'
