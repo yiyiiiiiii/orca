@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { analyzeAgentChoiceArgs } from '../../../agent-launch/choices/agent-choice-args'
+import { checkAgentLaunchModelPreferences } from '../../../agent-launch/choices/agent-launch-model-preferences'
 import {
   getExtraAgentArgsPlaceholder,
   mergeExtraAgentArgs,
@@ -13,6 +14,7 @@ import { findOptionOccurrence } from '../../../cli/command-option-occurrence'
 import { getCommitMessageAgentSpec } from '../../../source-control/ai/generation/commit-message-agent-spec'
 import { planCommitMessageGeneration } from '../../../source-control/ai/generation/commit-message-plan'
 import { removeSourceControlAiArgumentFlag } from '../../../source-control/ai/recipes/source-control-ai-argument-flags'
+import { composeAntigravityLaunchModel } from './agent-session-option-catalog-antigravity'
 
 const LAUNCH = {
   agent: 'antigravity',
@@ -153,4 +155,60 @@ describe('Antigravity Go flags accept one dash like two', () => {
       unrecognized: false
     })
   })
+})
+
+const ANTIGRAVITY_AGENTS = [
+  'antigravity',
+  'agy-2',
+  'agy-3',
+  'agy-paid-4',
+  'agy-5',
+  'agy-6',
+  'agy-7',
+  'agy-8'
+] as const
+
+it('accepts xhigh and max effort across Antigravity and isolated agy agents', () => {
+  for (const agent of ANTIGRAVITY_AGENTS) {
+    expect(
+      checkAgentLaunchModelPreferences({
+        agent,
+        model: 'gemini-4-neon',
+        effort: 'xhigh'
+      })
+    ).toEqual({
+      preferences: { model: 'gemini-4-neon', effort: 'xhigh' }
+    })
+
+    expect(
+      checkAgentLaunchModelPreferences({
+        agent,
+        model: 'gemini-4-hydrogen',
+        effort: 'max'
+      })
+    ).toEqual({
+      preferences: { model: 'gemini-4-hydrogen', effort: 'max' }
+    })
+  }
+})
+
+it('rejects unsupported effort values on Antigravity launch preferences', () => {
+  expect(
+    checkAgentLaunchModelPreferences({
+      agent: 'agy-paid-4',
+      model: 'gemini-4-neon',
+      effort: 'bogus'
+    })
+  ).toEqual({
+    refusal: {
+      code: 'invalid_argument',
+      message: 'Agent agy-paid-4 model gemini-4-neon does not support effort bogus.'
+    }
+  })
+})
+
+it('strips conflicting leveled suffix when composing Antigravity launch model', () => {
+  expect(composeAntigravityLaunchModel('gemini-4-neon-high', 'xhigh')).toBe('gemini-4-neon')
+  expect(composeAntigravityLaunchModel('gemini-4-neon-xhigh', 'xhigh')).toBe('gemini-4-neon-xhigh')
+  expect(composeAntigravityLaunchModel('gemini-4-neon', 'xhigh')).toBe('gemini-4-neon')
 })
