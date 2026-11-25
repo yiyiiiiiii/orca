@@ -1,4 +1,4 @@
-import type { TuiAgent } from '../catalog/tui-agent'
+import { AGY_WRAPPER_AGENTS, type TuiAgent } from '../catalog/tui-agent'
 
 // Why: Enter on Codex's "Update available" screen picks "Update now", which installs and exits.
 export const STARTUP_UPDATE_PROMPT_SUPPRESSION_ARGS: Partial<Record<TuiAgent, readonly string[]>> =
@@ -16,7 +16,7 @@ export const STARTUP_UPDATE_PROMPT_SUPPRESSION_ENV: Partial<
   opencode: { OPENCODE_DISABLE_AUTOUPDATE: 'true' },
   opencode2: { OPENCODE_DISABLE_AUTOUPDATE: 'true' },
   ...Object.fromEntries(
-    (['antigravity', 'agy-2', 'agy-3', 'agy-paid-4'] as const).map((a) => [
+    (['antigravity', ...AGY_WRAPPER_AGENTS] as const).map((a) => [
       a,
       { AGY_CLI_DISABLE_AUTO_UPDATE: 'true' }
     ])

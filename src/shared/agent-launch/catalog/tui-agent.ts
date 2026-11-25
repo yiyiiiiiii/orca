@@ -18,6 +18,10 @@ export type TuiAgent =
   | 'agy-2'
   | 'agy-3'
   | 'agy-paid-4'
+  | 'agy-5'
+  | 'agy-6'
+  | 'agy-7'
+  | 'agy-8'
   | 'aider'
   | 'goose'
   | 'amp'
@@ -49,3 +53,14 @@ export type TuiAgent =
   | 'dsh' // DeepSeek Harness (`dsh`, launched through its `dsh-tui` terminal profile)
   | 'reasonix' // Reasonix (DeepSeek-native, `reasonix` CLI)
   | 'jcode'
+
+export const AGY_WRAPPER_AGENTS = [
+  'agy-2',
+  'agy-3',
+  'agy-paid-4',
+  'agy-5',
+  'agy-6',
+  'agy-7',
+  'agy-8'
+] as const
+export type AgyWrapperAgent = (typeof AGY_WRAPPER_AGENTS)[number]

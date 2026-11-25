@@ -1,4 +1,4 @@
-import type { TuiAgent } from './tui-agent'
+import { AGY_WRAPPER_AGENTS, type AgyWrapperAgent, type TuiAgent } from './tui-agent'
 import {
   getOrcaCliCommandNameForPlatform,
   skipsLinuxOrcaCliRename
@@ -15,7 +15,7 @@ function resolveTuiAgentConfig(source: TuiAgentConfigSource): TuiAgentConfig {
   }
 }
 
-const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
+const TUI_AGENT_CONFIG_SOURCE: Record<Exclude<TuiAgent, AgyWrapperAgent>, TuiAgentConfigSource> = {
   claude: {
     detectCmd: 'claude',
     promptInjectionMode: 'argv',
@@ -334,11 +334,15 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   reasonix: { detectCmd: 'reasonix', promptInjectionMode: 'stdin-after-start' }
 }
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Object.fromEntries widens keys to string; TUI_AGENT_CONFIG_SOURCE and AGY_WRAPPER_AGENTS cover every TuiAgent.
 export const TUI_AGENT_CONFIG: Record<TuiAgent, TuiAgentConfig> = Object.fromEntries(
-  Object.entries(TUI_AGENT_CONFIG_SOURCE).map(([agent, source]) => [
-    agent,
-    resolveTuiAgentConfig(source)
-  ])
+  [
+    ...Object.entries(TUI_AGENT_CONFIG_SOURCE),
+    ...AGY_WRAPPER_AGENTS.map((d): [AgyWrapperAgent, TuiAgentConfigSource] => [
+      d,
+      { ...TUI_AGENT_CONFIG_SOURCE.antigravity, detectCmd: d }
+    ])
+  ].map(([agent, source]) => [agent, resolveTuiAgentConfig(source)])
 ) as Record<TuiAgent, TuiAgentConfig>
 
 export function isTuiAgent(value: unknown): value is TuiAgent {

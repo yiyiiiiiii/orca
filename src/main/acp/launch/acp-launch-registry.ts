@@ -181,7 +181,11 @@ const AGY_WRAPPER_LAUNCH_SPECS: readonly AcpLaunchSpec[] = (
   [
     ['agy-2', 'johnny'],
     ['agy-3', 'guozyi'],
-    ['agy-paid-4', 'paid-4']
+    ['agy-paid-4', 'paid-4'],
+    ['agy-5', 'agy-5'],
+    ['agy-6', 'agy-6'],
+    ['agy-7', 'agy-7'],
+    ['agy-8', 'agy-8']
   ] as const
 ).map(([agent, profile]) => createAntigravityWrapperLaunchSpec(agent, agent, profile))
 

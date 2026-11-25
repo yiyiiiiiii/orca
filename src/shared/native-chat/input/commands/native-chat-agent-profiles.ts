@@ -82,6 +82,10 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
   'agy-2': ANTIGRAVITY_PROFILE,
   'agy-3': ANTIGRAVITY_PROFILE,
   'agy-paid-4': ANTIGRAVITY_PROFILE,
+  'agy-5': ANTIGRAVITY_PROFILE,
+  'agy-6': ANTIGRAVITY_PROFILE,
+  'agy-7': ANTIGRAVITY_PROFILE,
+  'agy-8': ANTIGRAVITY_PROFILE,
   grok: {
     skillPrefix: '/',
     skillSourceOwner: 'grok',

@@ -56,5 +56,9 @@ export const SKILLS_CLI_AGENT_KEY_BY_TUI_AGENT = {
   jcode: null,
   'agy-2': 'antigravity',
   'agy-3': 'antigravity',
-  'agy-paid-4': 'antigravity'
+  'agy-paid-4': 'antigravity',
+  'agy-5': 'antigravity',
+  'agy-6': 'antigravity',
+  'agy-7': 'antigravity',
+  'agy-8': 'antigravity'
 } satisfies Record<TuiAgent, string | null>
