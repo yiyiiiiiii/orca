@@ -68,7 +68,7 @@ jobs:
           pnpm run build:desktop
           pnpm run build:native
           pnpm run ensure:electron-runtime
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --arm64 --publish never
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dir --arm64 --publish never
 
       - name: Package Orca.app with ditto
         run: |
