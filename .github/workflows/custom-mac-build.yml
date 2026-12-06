@@ -1,0 +1,79 @@
+name: Custom macOS arm64 Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custom-mac-build-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-mac-arm64:
+    if: github.repository != 'stablyai/orca'
+    runs-on: macos-14
+    timeout-minutes: 60
+    env:
+      ORCA_BACKGROUND_LAUNCH: '1'
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v2
+        with:
+          install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache electron-builder and node runtime
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/orca-node-runtime
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+          key: mac-arm64-cache-${{ hashFiles('src/shared/node-runtime/node-runtime-pin.ts', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            mac-arm64-cache-
+
+      - name: Install root dependencies
+        run: pnpm install --frozen-lockfile --cpu=current,arm64
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Orca macOS arm64 app
+        run: pnpm run build:mac
+
+      - name: Package Orca.app with ditto
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent dist/mac-arm64/Orca.app artifacts/Orca-mac-arm64.zip
+
+      - name: Upload Orca-mac-arm64.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: Orca-mac-arm64-${{ github.sha }}
+          path: artifacts/Orca-mac-arm64.zip
+          retention-days: 14
