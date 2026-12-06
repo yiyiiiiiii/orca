@@ -4,11 +4,11 @@ import type { AcpLaunchSpec } from '../acp/launch/acp-launch-contract'
 import { directoryAccountBinding } from '../acp/launch/acp-account-binding'
 import { ANTIGRAVITY_AGY_LAUNCH_SPEC } from './antigravity-acp-launch-spec'
 import { agySessionModelDiscovery } from './agy-session-model-discovery'
+import { antigravityUserHome } from './antigravity-chat-user-skills'
 import {
   antigravityOwnPermissionGrantsFullAccess,
-  antigravityUserHome,
   resolveAntigravityUserLaunchArgs
-} from './antigravity-launch-args'
+} from './antigravity-cli-settings'
 
 /** Build an isolated ACP launch spec for an agy wrapper script (e.g. agy-2, agy-paid-4). */
 export function createAntigravityWrapperLaunchSpec(
