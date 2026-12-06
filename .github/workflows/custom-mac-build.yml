@@ -64,7 +64,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build Orca macOS arm64 app
-        run: pnpm run build:mac
+        run: |
+          pnpm run build:desktop
+          pnpm run build:native
+          pnpm run ensure:electron-runtime
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --arm64 --publish never
 
       - name: Package Orca.app with ditto
         run: |
