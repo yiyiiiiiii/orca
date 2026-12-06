@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build-mac-arm64:
     if: github.repository != 'stablyai/orca'
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 60
     env:
       ORCA_BACKGROUND_LAUNCH: '1'
