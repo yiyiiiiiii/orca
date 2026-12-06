@@ -1,0 +1,50 @@
+name: Auto Sync Upstream & Prebuild
+
+on:
+  schedule:
+    # 04:00 Asia/Shanghai (20:00 UTC) daily
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-upstream:
+    if: github.repository != 'stablyai/orca'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_PAT || github.token }}
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch upstream stablyai/orca
+        run: |
+          git remote add upstream https://github.com/stablyai/orca.git || git remote set-url upstream https://github.com/stablyai/orca.git
+          git fetch upstream main
+
+      - name: Rebase custom commits onto upstream/main
+        id: rebase
+        run: |
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream/main."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! git rebase upstream/main; then
+            echo "::error::Rebase conflict with upstream/main. Aborting rebase; resolve locally and push."
+            git rebase --abort || true
+            exit 1
+          fi
+
+          git push --force-with-lease origin main
+          echo "updated=true" >> "$GITHUB_OUTPUT"

@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '.github/workflows/auto-sync-upstream.yml'
 
 permissions:
   contents: read
